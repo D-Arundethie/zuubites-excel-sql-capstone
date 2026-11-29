@@ -1,0 +1,56 @@
+Order ID,Order_ID_Clean,Order_ID_F2,Customer ID,Customer_ID_Clean,Kitchen,Kitchen_Clean,Channel,Channel_Clean,Aggregator,Aggregator_Clean,Order Placed,Promised Mins,Delivered At,Time_Check,Status,Status_Clean,Payment Method,Payment_Method_Clean,Promo Code,Promo_Code_Clean,Discount,Discount_Clean,Delivery Fee,Delivery_Fee_Clean
+ZB200073,ZB200073,ZB,C10986,C10986,Rajagiriya ,Rajagiriya,Web,Web,,N/A,05-01-24 11:12,35,04-01-24 11:52,Delivered before Order,Delivered,Delivered,card,Card,,N/A,,0%,300,300
+ZB200102,ZB200102,ZB,C12905,C12905,Colombo 03,Colombo 03,Website,Web,,N/A,05-01-24 21:48,45,04-01-24 22:18,Delivered before Order,Delivered ,Delivered,eWallet,Wallet,,N/A,,0%,Rs. 300,300
+ZB200774,ZB200774,ZB,C13479,C13479,Rajagiriya,Rajagiriya,APP,App,,N/A,27-01-24 20:02,35,26-01-24 20:25,Delivered before Order,Delivered,Delivered,Card,Card,-,N/A,,0%,Rs 300.00,300
+ZB200826,ZB200826,ZB,C11345,C11345,NEGOMBO,Negombo,App,App,,N/A,29-01-24 20:53,35,28-01-24 21:05,Delivered before Order,Delivered ,Delivered,card,Card,,N/A,,0%,Rs. 200,200
+ZB200837,ZB200837,ZB,C14019,C14019,Colombo 03,Colombo 03,App,App,,N/A,30-01-24 10:23,35,29-01-24 10:52,Delivered before Order,delivered,Delivered,Cash,Cash,,N/A,0,0%,Rs 300.00,300
+ZB201099,ZB201099,ZB,C11807,C11807,Col 3,Colombo 03,app,App,,N/A,08-02-24 13:15,35,07-02-24 14:01,Delivered before Order,delivered,Delivered,Wallet,Wallet,-,N/A,,0%,Rs 300.00,300
+ZB201173,ZB201173,ZB,C14327,C14327,Colombo-03,Colombo 03,Website,Web,,N/A,10-02-24 21:36,45,09-02-24 22:19,Delivered before Order,Delivered ,Delivered,Card,Card,-,N/A,,0%,300,300
+ZB202197,ZB202197,ZB,C12286,C12286,Dehiwala,Dehiwala,Website,Web,,N/A,19-03-24 19:01,35,18-03-24 19:26,Delivered before Order,Delivered ,Delivered,Credit Card,Card,,N/A,,0%,Rs 250.00,250
+ZB202402,ZB202402,ZB,C15383,C15383,Rajagiriya,Rajagiriya,App,App,,N/A,26-03-24 20:41,35,25-03-24 21:07,Delivered before Order,Delivered,Delivered,Cash,Cash,-,N/A,,0%,300,300
+ZB203755,ZB203755,ZB,,N/A,Colombo 03,Colombo 03,Aggregator,Aggregator,DashLK,DashLK,07-05-24 14:24,45,06-05-24 15:01,Delivered before Order,Delivered,Delivered,Platform,Platform,,N/A,,0%,,0
+ZB204074,ZB204074,ZB,C11357,C11357,Kandy,Kandy,Mobile App,App,,N/A,16-05-24 21:59,35,15-05-24 22:35,Delivered before Order,Delivered,Delivered,COD,COD,-,N/A,,0%,250,250
+ZB204185,ZB204185,ZB,C13481,C13481,Kurunegala,Kurunegala,Website,Web,,N/A,19-05-24 22:33,45,18-05-24 23:00,Delivered before Order,Delivered,Delivered,Wallet,Wallet,NEWUSER15,NEWUSER15,15%,15%,Rs 200.00,200
+ZB204238,ZB204238,ZB,,N/A,Rajagiriya,Rajagiriya,aggregator,Aggregator,TukEats,TukEats,21-05-24 21:54,35,20-05-24 22:11,Delivered before Order,Delivered,Delivered,Platform,Platform,AGG20,AGG20,20,20%,,0
+ZB204638,ZB204638,ZB,,N/A,NUG,Nugegoda,Aggregator,Aggregator,TukEats,TukEats,02-06-24 22:45,45,01-06-24 23:17,Delivered before Order,delivered,Delivered,Platform,Platform,-,N/A,,0%,,0
+ZB204817,ZB204817,ZB,C11802,C11802,Colombo-03,Colombo 03,APP,App,,N/A,08-06-24 13:01,35,07-06-24 13:41,Delivered before Order,delivered,Delivered,Card,Card,none,N/A,,0%,300,300
+ZB204877,ZB204877,ZB,C15544,C15544,Nugegoda,Nugegoda,Phone,Phone,,N/A,09-06-24 20:05,35,08-06-24 20:26,Delivered before Order,Delivered,Delivered,Card,Card,-,N/A,,0%,Rs. 250,250
+ZB205146,ZB205146,ZB,C13254,C13254,Rajagiriya ,Rajagiriya,App,App,,N/A,17-06-24 20:59,35,16-06-24 21:37,Delivered before Order,delivered,Delivered,card,Card,,N/A,,0%,Rs. 300,300
+ZB206797,ZB206797,ZB,C14413,C14413,Dehiwala,Dehiwala,Web,Web,,N/A,04-08-24 12:57,35,03-08-24 13:22,Delivered before Order,Delivered,Delivered,Cash,Cash,NEWUSER15,NEWUSER15,0.15,15%,Rs. 250,250
+ZB208761,ZB208761,ZB,C12305,C12305,Dehiwala,Dehiwala,App,App,,N/A,26-09-24 21:40,35,25-09-24 22:09,Delivered before Order,Delivered,Delivered,Cash,Cash,N/A,N/A,,0%,250,250
+ZB208948,ZB208948,ZB,C10217,C10217,Kurunegla,Kurunegala,App,App,,N/A,01-10-24 19:35,35,30-09-24 19:51,Delivered before Order,Delivered,Delivered,Credit Card,Card,,N/A,,0%,Rs 200.00,200
+ZB209144,ZB209144,ZB,C11337,C11337,Nugegoda ,Nugegoda,Phone,Phone,,N/A,06-10-24 14:47,35,05-10-24 15:04,Delivered before Order,Delivered,Delivered,Card,Card,,N/A,,0%,Rs. 250,250
+ZB210063,ZB210063,ZB,,N/A,NEGOMBO,Negombo,aggregator,Aggregator,TukEats,TukEats,27-10-24 22:42,45,26-10-24 23:28,Delivered before Order,Delivered ,Delivered,Platform,Platform,,N/A,,0%,,0
+ZB210415,ZB210415,ZB,,N/A,Colombo 03,Colombo 03,aggregator,Aggregator,TukEats,TukEats,05-11-24 20:36,35,04-11-24 20:58,Delivered before Order,Delivered,Delivered,Platform,Platform,,N/A,,0%,,0
+ZB210601,ZB210601,ZB,C12169,C12169,Dehiwala,Dehiwala,App,App,,N/A,10-11-24 12:45,35,09-11-24 13:18,Delivered before Order,Delivered,Delivered,COD,COD,-,N/A,,0%,250,250
+ZB212117,ZB212117,ZB,C13612,C13612,Rajagiriya,Rajagiriya,app,App,,N/A,13-12-24 18:54,35,12-12-24 19:27,Delivered before Order,Delivered,Delivered,Cash,Cash,none,N/A,,0%,300,300
+ZB214209,ZB214209,ZB,,N/A,Colombo 03,Colombo 03,aggregator,Aggregator,TukEats,TukEats,27-01-25 18:07,35,26-01-25 18:31,Delivered before Order,delivered,Delivered,Paid on platform,Platform,,N/A,0,0%,,0
+ZB215221,ZB215221,ZB,,N/A,NUG,Nugegoda,Aggregator,Aggregator,DashLK,DashLK,19-02-25 12:06,45,18-02-25 12:49,Delivered before Order,delivered,Delivered,Paid on platform,Platform,,N/A,,0%,,0
+ZB215937,ZB215937,ZB,C13910,C13910,RAJ,Rajagiriya,Website,Web,,N/A,06-03-25 21:39,35,05-03-25 22:14,Delivered before Order,delivered,Delivered,Credit Card,Card,none,N/A,,0%,300,300
+ZB216566,ZB216566,ZB,C10246,C10246,kandy,Kandy,APP,App,,N/A,20-03-25 13:06,35,19-03-25 13:59,Delivered before Order,Delivered,Delivered,Cash,Cash,,N/A,,0%,250,250
+ZB216760,ZB216760,ZB,C15202,C15202,Negambo,Negombo,Mobile App,App,,N/A,23-03-25 20:56,35,22-03-25 21:17,Delivered before Order,Delivered,Delivered,COD,COD,,N/A,,0%,Rs 200.00,200
+ZB216983,ZB216983,ZB,C10584,C10584,Dehiwala,Dehiwala,App,App,,N/A,28-03-25 19:35,45,27-03-25 20:15,Delivered before Order,delivered,Delivered,COD,COD,,N/A,,0%,250,250
+ZB217863,ZB217863,ZB,C12122,C12122,Colombo 03,Colombo 03,Mobile App,App,,N/A,17-04-25 18:54,35,16-04-25 19:30,Delivered before Order,Delivered,Delivered,COD,COD,none,N/A,,0%,300,300
+ZB217973,ZB217973,ZB,C11251,C11251,Negombo,Negombo,phone,Phone,,N/A,18-04-25 19:40,45,17-04-25 20:17,Delivered before Order,Delivered,Delivered,cash,Cash,NULL,N/A,,0%,Rs. 200,200
+ZB218823,ZB218823,ZB,C13374,C13374,Rajagiriya,Rajagiriya,Website,Web,,N/A,05-05-25 14:58,35,04-05-25 15:19,Delivered before Order,DELIVERED,Delivered,Cash,Cash,,N/A,,0%,300,300
+ZB220327,ZB220327,ZB,C13657,C13657,Nugegoda,Nugegoda,Phone,Phone,,N/A,02-06-25 19:34,35,01-06-25 20:20,Delivered before Order,Delivered ,Delivered,Cash,Cash,NULL,N/A,,0%,250,250
+ZB221146,ZB221146,ZB,C14290,C14290,Dehiwala,Dehiwala,web,Web,,N/A,18-06-25 21:20,35,17-06-25 22:03,Delivered before Order,DELIVERED,Delivered,cash,Cash,none,N/A,,0%,250,250
+ZB221744,ZB221744,ZB,C11273,C11273,Colombo 03,Colombo 03,APP,App,,N/A,29-06-25 17:18,45,28-06-25 17:58,Delivered before Order,Delivered,Delivered,COD,COD,NULL,N/A,,0%,300,300
+ZB222744,ZB222744,ZB,C12148,C12148,Kurunegala,Kurunegala,APP,App,,N/A,18-07-25 17:41,35,17-07-25 18:11,Delivered before Order,Delivered ,Delivered,COD,COD,,N/A,,0%,200,200
+ZB223530,ZB223530,ZB,C10694,C10694,colombo 03 ,Colombo 03,web,Web,,N/A,31-07-25 20:16,35,30-07-25 20:49,Delivered before Order,delivered,Delivered,Credit Card,Card,NULL,N/A,,0%,300,300
+ZB224399,ZB224399,ZB,C11280,C11280,Dehiwala,Dehiwala,Website,Web,,N/A,15-08-25 14:20,35,14-08-25 14:40,Delivered before Order,Delivered,Delivered,Cash,Cash,,N/A,,0%,250,250
+ZB225808,ZB225808,ZB,C13396,C13396,Galle,Galle,Mobile App,App,,N/A,07-09-25 15:19,35,06-09-25 16:01,Delivered before Order,DELIVERED,Delivered,Card,Card,NULL,N/A,,0%,Rs. 250,250
+ZB225958,ZB225958,ZB,C11394,C11394,Rajagiriya,Rajagiriya,App,App,,N/A,09-09-25 17:55,45,08-09-25 18:32,Delivered before Order,DELIVERED,Delivered,Card,Card,KOTTUTUE,KOTTUTUE,,0%,300,300
+ZB226364,ZB226364,ZB,C15189,C15189,KDY,Kandy,Phone,Phone,,N/A,16-09-25 11:10,45,15-09-25 11:46,Delivered before Order,DELIVERED,Delivered,cash,Cash,,N/A,,0%,250,250
+ZB226533,ZB226533,ZB,,N/A,Rajagiriya,Rajagiriya,aggregator,Aggregator,DashLK,DashLK,18-09-25 21:57,45,17-09-25 22:39,Delivered before Order,delivered,Delivered,Platform,Platform,AGG20,AGG20,20%,20%,,0
+ZB228639,ZB228639,ZB,C15419,C15419,Galle,Galle,App,App,,N/A,24-10-25 14:50,35,23-10-25 15:23,Delivered before Order,Delivered ,Delivered,cash,Cash,,N/A,,0%,250,250
+ZB228679,ZB228679,ZB,C13877,C13877,NEGOMBO,Negombo,web,Web,,N/A,24-10-25 20:36,35,23-10-25 20:59,Delivered before Order,Delivered,Delivered,Wallet,Wallet,NEWUSER15,NEWUSER15,0.15,15%,Rs 200.00,200
+ZB228865,ZB228865,ZB,,N/A,Rajagiriya,Rajagiriya,Aggregator,Aggregator,TukEats,TukEats,27-10-25 13:30,35,26-10-25 14:09,Delivered before Order,Delivered,Delivered,Paid on platform,Platform,N/A,N/A,,0%,,0
+ZB229144,ZB229144,ZB,C11699,C11699,Negambo,Negombo,App,App,,N/A,31-10-25 22:33,45,30-10-25 22:57,Delivered before Order,DELIVERED,Delivered,Wallet,Wallet,NULL,N/A,,0%,Rs. 200,200
+ZB229563,ZB229563,ZB,C15242,C15242,galle ,Galle,App,App,,N/A,07-11-25 19:24,35,06-11-25 20:00,Delivered before Order,DELIVERED,Delivered,cash,Cash,,N/A,,0%,Rs 250.00,250
+ZB229686,ZB229686,ZB,C13571,C13571,DEHIWALA,Dehiwala,App,App,,N/A,08-11-25 23:00,45,07-11-25 23:51,Delivered before Order,Delivered,Delivered,cash,Cash,,N/A,,0%,Rs. 250,250
+ZB230441,ZB230441,ZB,C13206,C13206,Colombo-03,Colombo 03,app,App,,N/A,20-11-25 20:29,35,19-11-25 21:01,Delivered before Order,DELIVERED,Delivered,Card,Card,-,N/A,,0%,300,300
+ZB230933,ZB230933,ZB,C14881,C14881,Galle,Galle,web,Web,,N/A,28-11-25 13:17,35,27-11-25 13:54,Delivered before Order,Delivered,Delivered,Cash,Cash,N/A,N/A,,0%,Rs 250.00,250
+ZB232098,ZB232098,ZB,,N/A,nugegoda,Nugegoda,aggregator,Aggregator,DashLK,DashLK,14-12-25 18:07,35,13-12-25 18:24,Delivered before Order,Delivered,Delivered,Paid on platform,Platform,,N/A,,0%,,0
+ZB232122,ZB232122,ZB,C10858,C10858,DEHIWALA,Dehiwala,App,App,,N/A,14-12-25 20:57,35,13-12-25 21:24,Delivered before Order,Delivered,Delivered,Cash,Cash,,N/A,,0%,250,250
+ZB232304,ZB232304,ZB,C14982,C14982,Galle,Galle,APP,App,,N/A,17-12-25 19:18,35,16-12-25 20:00,Delivered before Order,Delivered,Delivered,Wallet,Wallet,none,N/A,,0%,Rs 250.00,250
