@@ -24,7 +24,7 @@ Until now, every report has been built by hand from system exports, and nobody t
 
 ---
 
-## How the data flows
+## How the Data Flows
 
 ```mermaid
 flowchart LR
