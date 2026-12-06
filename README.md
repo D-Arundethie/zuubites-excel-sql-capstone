@@ -24,6 +24,21 @@ Until now, every report has been built by hand from system exports, and nobody t
 
 ---
 
+## Where the Project Stands
+
+| Stage | Status | What's done |
+|-------|:------:|-------------|
+| Data profiling | ✅ | 24 quality checks on the 3 raw files |
+| Excel cleaning | ✅ | customers, orders and order_items cleaned; all three row checkpoints matched |
+| Scorecard & Cleaning_Log | ✅ | 3 scorecard sheets and a 60-row cleaning log |
+| SQL Server load | ✅ | all 5 tables loaded into the **ZuuBites** database |
+| Validation script (Q01) | 🔄 | row counts and 2025 checkpoint queries written; leftover-records section to do |
+| SQL analysis (Q2 – Q7) | ⬜ | |
+| Excel analysis & dashboard (Q8 – Q9) | ⬜ | |
+| Memo (Q10) | ⬜ | |
+
+---
+
 ## How the Data Flows
 
 ```mermaid
@@ -37,15 +52,15 @@ flowchart LR
     E --> G["Memo to Head of Growth<br/>Q10"]
     F --> G
 
-    classDef raw fill:#fde2e2,stroke:#c0392b,color:#000
-    classDef work fill:#fff4d6,stroke:#d68910,color:#000
-    classDef db fill:#dbeafe,stroke:#2563eb,color:#000
-    classDef out fill:#dcfce7,stroke:#16a34a,color:#000
-    class A,R raw
-    class B,D work
-    class C db
-    class E,F,G out
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#000
+    classDef active fill:#fff4d6,stroke:#d68910,color:#000
+    classDef todo fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray: 4 3
+    class A,R,B,C done
+    class D active
+    class E,F,G todo
 ```
+
+<sub>🟩 done · 🟨 in progress · ⬜ to do</sub>
 
 ---
 
@@ -111,6 +126,22 @@ erDiagram
 
 > Aggregator orders (TukEats, DashLK) have **no Customer ID** and **no delivery fee**, because the platforms don't share customer details.
 
+**What got loaded into SQL Server:**
+
+| Table | Rows | Loaded as |
+|-------|-----:|-----------|
+| kitchens | 8 | `opened_date` as DATE |
+| menu_items | 42 | price and cost as DECIMAL |
+| customers | 5,600 | mobile and NIC as text, signup date as DATE, N/A → NULL |
+| orders | 32,411 | date-times as DATETIME2, N/A → NULL, blank delivery time → NULL |
+| order_items | 72,313 | free items stored as price 0, with an `Is_Free_Item` flag |
+
+**Two foreign keys don't hold, on purpose:**
+- **orders → customers:** 330 orders use 59 Customer IDs that aren't in the customers table.
+- **order_items → menu_items:** items M090 (263 lines) and M091 (302 lines) aren't on the menu.
+
+The rows are kept, and no costs are invented. Both are logged in the Cleaning_Log.
+
 ---
 
 ## How Messy was the Raw Data?
@@ -165,17 +196,103 @@ Rows used for %: orders 32,737 · order_items 73,033 · customers 5,745 (raw, be
 
 </details>
 
+---
+
+## How I Cleaned It
+
+Every row that was removed, and why:
+
+```mermaid
+flowchart LR
+    subgraph I["order_items"]
+        direction LR
+        i0["73,033 raw"] -->|"− 714 exact duplicates"| i1["72,319"] -->|"− 6 test-order lines"| i2["✅ 72,313"]
+    end
+    subgraph O["orders"]
+        direction LR
+        o0["32,737 raw"] -->|"− 6 test orders"| o1["32,731"] -->|"− 320 exact duplicates"| o2["✅ 32,411"]
+    end
+    subgraph C["customers"]
+        direction LR
+        c0["5,745 raw"] -->|"− 35 exact duplicates"| c1["5,710"] -->|"− 110 same person (same NIC)"| c2["✅ 5,600"]
+    end
+
+    classDef raw fill:#fde2e2,stroke:#c0392b,color:#000
+    classDef mid fill:#fff4d6,stroke:#d68910,color:#000
+    classDef clean fill:#dcfce7,stroke:#16a34a,color:#000
+    class c0,o0,i0 raw
+    class c1,o1,i1 mid
+    class c2,o2,i2 clean
+```
+
+Most of the work was fixing values, not removing rows. These are the biggest standardisation jobs, by **rows fixed**:
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#16a34a"
+---
+xychart-beta horizontal
+    title "Rows standardised per column (thousands)"
+    x-axis ["Unit price (items)", "Status (orders)", "Channel (orders)", "Delivery fee (orders)", "Payment method (orders)", "Kitchen (orders)", "Mobile (customers)", "NIC (customers)", "Item name (items)", "City (customers)"]
+    y-axis "thousand rows" 0 --> 26
+    bar [25.1, 16.9, 15.0, 14.6, 14.2, 14.1, 4.7, 3.9, 3.7, 3.5]
+```
+
+<table>
+<tr>
+<td width="45%" valign="top">
+
+```mermaid
+pie showData
+    title Cleaning_Log: 60 decisions
+    "customers" : 16
+    "orders" : 20
+    "order_items" : 10
+    "SQL Server load" : 7
+    "Open issues" : 7
+```
+
+</td>
+<td width="55%" valign="top">
+
+**Decisions worth knowing:**
+- **Duplicate people:** 110 pairs share a NIC, and their name, email and mobile also match. I kept the oldest record.
+- **Mapping sheets** standardise the spellings: 27 kitchen spellings → 8 kitchens, 12 channel spellings → 4, 8 status spellings → 2, and 10 payment spellings → 4.
+- **Discount** written as 10 / 15 / 20 was rescaled to match the 0.1 / 0.15 / 0.2 used elsewhere.
+- **Negative quantities** (292 lines) were made positive, treated as typing mistakes.
+- **Zero-price kottu lines** (758) were kept and flagged as free BOGO items.
+- **55 orders** delivered "the day before" they were placed were flagged, not changed.
+
+</td>
+</tr>
+</table>
+
 ### From raw to clean: the checkpoints
 
-| Table | Raw rows | Clean rows (checkpoint) | Removed | Status |
-|-------|---------:|------------------------:|--------:|:------:|
-| customers | 5,745 | **5,600** unique people | 145 | ✅ cleaned |
-| orders | 32,737 | **32,411** | 326 | 🔄 in progress |
-| order_items | 73,033 | **72,313** | 720 | 🔄 in progress |
+| Table | Raw rows | Clean rows (checkpoint) | Removed | Cleaned | In SQL Server |
+|-------|---------:|------------------------:|--------:|:-------:|:-------------:|
+| customers | 5,745 | **5,600** unique people | 145 | ✅ | ✅ |
+| orders | 32,737 | **32,411** | 326 | ✅ | ✅ |
+| order_items | 73,033 | **72,313** | 720 | ✅ | ✅ |
 
-**2025 checkpoint:** 18,305 delivered orders worth **Rs 59,928,441** in net revenue.
+**2025 checkpoint:** 18,305 delivered orders ✅, worth **Rs 59,928,441** in net revenue 🔄 (see open issue 1 below).
 
 > 💡 _**Key finding so far:**_ net revenue only matches the checkpoint when negative quantities are treated as data-entry sign errors and turned positive. Keeping them negative gives Rs 59,435,682, which is Rs 492,759 short.
+
+### Open issues
+
+| # | Table | Issue | Next step |
+|:-:|-------|-------|-----------|
+| 1 | order_items | 441 lines have a **blank Qty**, stored as 0 | The brief says blank means 1. With that rule, 2025 net revenue is exactly **Rs 59,928,441**; with 0 it is Rs 59,670,876 |
+| 2 | orders | 330 orders (59 IDs) have no matching customer | IDs fall in numbering gaps, so probably removed duplicates. Build a removed-ID → kept-ID map |
+| 3 | orders | Payment method **COD** (2,294) is still separate from **Cash** | Apply the mapping (COD = Cash) |
+| 4 | orders | 10,254 orders are dated before the customer's signup date | Cause unknown; report it to management |
+| 5 | customers | 219 mobiles are too short (`Invalid-Short`) | Correct number unknown; keep flagged |
+| 6 | customers | City spelled **Kurunagala** (309) vs kitchen **Kurunegala** | Confirm the standard spelling |
+| 7 | customers | Mt Lavinia (205), Dehiwala-Mt Lavinia (182) and Dehiwala (366) may overlap | Needs a mapping rule before merging |
 
 ---
 
@@ -274,17 +391,18 @@ gantt
     section Q1 · Data
     Setup & profiling            :done,    s1, 2026-11-18, 3d
     Customers cleaning           :done,    s2, 2026-11-21, 4d
-    Orders & order_items cleaning:active,  s3, 2026-11-24, 3d
-    Scorecard & Cleaning_Log     :         s4, after s3, 1d
-    SQL load & validate          :         s5, after s4, 2d
+    Orders & order_items cleaning:done,    s3, 2026-11-24, 7d
+    Scorecard & Cleaning_Log     :done,    s4, 2026-11-30, 2d
+    SQL load                     :done,    s5, 2026-11-30, 2d
+    Validation script (Q01)      :active,  s6, 2026-12-02, 1d
 
     section Analysis
-    Q2 – Q7 SQL                  :         a1, 2026-11-29, 3d
-    Q8 – Q9 Excel & dashboard    :         a2, 2026-12-02, 2d
-    Q10 memo & Answers           :         a3, 2026-12-04, 1d
+    Q2 – Q7 SQL                  :         a1, 2026-12-03, 2d
+    Q8 – Q9 Excel & dashboard    :         a2, 2026-12-04, 2d
+    Q10 memo & Answers           :         a3, 2026-12-05, 1d
 
     section Submit
-    QA, zip & submit             :crit,    q1, 2026-12-05, 2d
+    QA, zip & submit             :crit,    q1, 2026-12-06, 1d
 ```
 
 ---
@@ -294,12 +412,21 @@ gantt
 ```text
 zuubites-excel-sql-capstone/
 ├── Data/
-│   ├── Original Dataset/   ← raw CSVs, never edited
-│   ├── Original Excels/    ← .xlsx working copies of the raw files
-│   ├── Cleaning Dataset/   ← cleaning workbooks (customers, orders, order_items)
-│   └── Data_Cleaned/       ← final cleaned outputs
-├── docs/                   ← project plan & progress report
-├── ZuuBites Take-Home Assessment.pdf
+│   ├── Raw/
+│   │   ├── Original Dataset/       ← the 5 raw CSVs, never edited
+│   │   └── Original Excels/        ← .xlsx working copies of the raw files
+│   └── Cleaned/
+│       ├── Cleaning Dataset/       ← cleaning workbooks (formulas, mapping sheets)
+│       ├── Data_Cleaned/           ← cleaned tables with raw + clean columns side by side
+│       └── Data_Cleaned_Sql/       ← clean columns only, ready for SQL Server
+│           ├── CSV/
+│           └── Excel/
+├── SQL/
+│   └── Q01_load_and_validate.sql   ← database, row counts, 2025 checkpoints
+├── Documentation/
+│   ├── Scorecards & Cleaning Log.xlsx
+│   ├── ZuuBites.docx               ← working notes
+│   └── ZuuBites Take-Home Assessment.pdf
 └── README.md
 ```
 
