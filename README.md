@@ -350,17 +350,30 @@ pie showData
 | Q | Asked by | Question | Tool | Marks | Status |
 |:-:|----------|----------|:----:|:-----:|:------:|
 | 1 | Data lead | Make the data trustworthy: scorecard, cleaning log, load, validate | Excel / PQ + SQL | 20 | 🔄 |
-| 2 | Head of Operations | Which kitchen is really performing? | SQL | 6 | ⬜ |
-| 3 | Operations manager | Are we keeping our delivery promise? | SQL | 6 | ⬜ |
-| 4 | Head of Menu | What should stay on the menu? | SQL | 7 | ⬜ |
-| 5 | CRM manager | Who should we win back? | SQL | 7 | ⬜ |
-| 6 | CEO | Are we growing? | SQL | 7 | ⬜ |
-| 7 | Head of Loyalty | Does a bad first order cost us the customer? | SQL | 7 | ⬜ |
-| 8 | Marketing manager | Did Kottu Tuesday (buy one, get one free) pay off? | Excel | 12 | ⬜ |
-| 9 | Operations director | A one-page operations dashboard | Excel | 13 | ⬜ |
-| 10 | Head of Growth | Should we push customers to the aggregators? | Memo + SQL | 15 | ⬜ |
+| 2 | Head of Operations | Which kitchen is really performing? | SQL | 6 | ✅ |
+| 3 | Operations manager | Are we keeping our delivery promise? | SQL | 6 | ✅ |
+| 4 | Head of Menu | What should stay on the menu? | SQL | 7 | ✅ |
+| 5 | CRM manager | Who should we win back? | SQL | 7 | ✅ |
+| 6 | CEO | Are we growing? | SQL | 7 | ✅ |
+| 7 | Head of Loyalty | Does a bad first order cost us the customer? | SQL | 7 | ✅ |
+| 8 | Marketing manager | Did Kottu Tuesday (buy one, get one free) pay off? | Excel | 12 | ✅ |
+| 9 | Operations director | A one-page operations dashboard | Excel | 13 | ✅ |
+| 10 | Head of Growth | Should we push customers to the aggregators? | Memo + SQL | 15 | ✅ |
 
 ✅ done · 🔄 in progress · ⬜ to do
+
+### What the analysis found
+
+| Q | Finding |
+|:-:|---------|
+| 2 | Ranked by revenue per trading day, Colombo 03 is highest and Kurunegala lowest. Galle opened on 15 Jun 2025 and already ranks 3rd. |
+| 3 | Visit Nugegoda first: on-time delivery fell from 74% in Q1 to 34% in Q4 (59.62% for the year). Kandy is next. |
+| 5 | 411 customers qualify for a win-back offer. 21 cannot be texted, so the SMS list has 390. |
+| 6 | 2025 revenue is 63% above 2024. December covers only 18 days, so its dip is no cause for worry. |
+| 7 | A repeat order within 60 days follows 70.58% of on-time first orders but only 52.08% of late ones. |
+| 8 | Tuesday orders per week went from 43.8 to 94.8 during Kottu Tuesday, with margin falling from 50.7% to 39.3%. Bring it back in 2026, with a cap on the free kottu. |
+| 9 | 18,305 delivered orders, Rs 59.9M net revenue, 69.1% on time. Nugegoda (60%) and Kandy (64%) are weakest. Friday and Saturday 19:00 to 22:00 are busiest. |
+| 10 | Not yet. Aggregator orders are larger (Rs 3,808 vs Rs 3,066) but AGG20 cuts gross profit per order and none of them carry a customer ID. |
 
 ---
 
@@ -397,9 +410,9 @@ gantt
     Validation script (Q01)      :active,  s6, 2026-12-02, 1d
 
     section Analysis
-    Q2 – Q7 SQL                  :         a1, 2026-12-03, 2d
-    Q8 – Q9 Excel & dashboard    :         a2, 2026-12-04, 2d
-    Q10 memo & Answers           :         a3, 2026-12-05, 1d
+    Q2 – Q7 SQL                  :done,    a1, 2026-11-29, 3d
+    Q8 – Q9 Excel & dashboard    :done,    a2, 2026-12-02, 2d
+    Q10 memo & Answers           :done,    a3, 2026-12-04, 1d
 
     section Submit
     QA, zip & submit             :crit,    q1, 2026-12-06, 1d
@@ -413,6 +426,15 @@ gantt
 zuubites-excel-sql-capstone/
 ├── Data/
 │   ├── Raw/
+│   │   ├── Original Dataset/       ← raw CSVs, never edited
+│   │   └── Original Excels/        ← .xlsx working copies of the raw files
+│   └── Cleaned/
+│       ├── Cleaning Dataset/       ← cleaning workbooks (customers, orders, order_items)
+│       ├── Data_Cleaned/           ← final tables with raw and clean columns
+│       └── Data_Cleaned_Sql/       ← clean columns only, ready to load (CSV + Excel)
+├── SQL/                            ← load and validate script, Q2–Q7, Q8 and Q9 extracts, Q10 supporting
+├── Excel/                          ← one workbook per question (Q2–Q9, with the Q9 dashboard)
+├── Documentation/                  ← brief, scorecard and cleaning log, Q10 memo, notes
 │   │   ├── Original Dataset/       ← the 5 raw CSVs, never edited
 │   │   └── Original Excels/        ← .xlsx working copies of the raw files
 │   └── Cleaned/
