@@ -4,42 +4,80 @@
 
 **Turning three messy system exports from a Sri Lankan cloud-kitchen brand into answers managers can act on.**
 
-![Excel](https://img.shields.io/badge/Excel-Power%20Query-217346?logo=microsoftexcel&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-Formulas%20%26%20Pivot%20Tables-217346?logo=microsoftexcel&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL%20%C2%B7%20CTEs%20%26%20Window%20Functions-CC2927?logo=microsoftsqlserver&logoColor=white)
+![Dashboard](https://img.shields.io/badge/Dashboard-Slicers%20%26%20Charts-7c3aed)
+![Data period](https://img.shields.io/badge/Data%20period-Jan%202024%20%E2%80%93%20Dec%202025-2563eb)
 
 </div>
 
 ---
 
-## The Story
+## Contents
+
+1. [Overview](#overview)
+2. [Project Status](#project-status)
+3. [Data Pipeline](#data-pipeline)
+4. [Data Model](#data-model)
+5. [Data Quality Profile](#data-quality-profile)
+6. [Cleaning Method](#cleaning-method)
+7. [Business Context](#business-context)
+8. [Business Questions and Findings](#business-questions-and-findings)
+9. [Business Rules](#business-rules)
+10. [Repository Structure](#repository-structure)
+11. [Branching Strategy](#branching-strategy)
+12. [Reproducing the Analysis](#reproducing-the-analysis)
+13. [Data Handling](#data-handling)
+
+---
+
+## Overview
 
 ZuuBites cooks kottu, rice & curry, fried rice, burgers, short eats, desserts and drinks in **8 delivery-only kitchens**. It sells through **4 channels**: App, Web, Phone, and two aggregator platforms (TukEats and DashLK).
 
-Until now, every report has been built by hand from system exports, and nobody trusts the numbers. As ZuuBites' first data analyst, I take every order from **1 Jan 2024 to 18 Dec 2025** and:
+Until now, every report has been built by hand from system exports, and nobody trusts the numbers. This project takes every order from **1 Jan 2024 to 18 Dec 2025** and:
 
-1. **Clean** the raw exports in Excel and Power Query
-2. **Load** them into a SQL Server database, then validate them
-3. **Answer** nine managers' questions with SQL and Excel
-4. **Recommend** a decision in a short memo
+1. **Cleans** the raw exports in Excel and Power Query
+2. **Loads** them into a SQL Server database, then validates them
+3. **Answers** nine managers' questions with SQL and Excel
+4. **Recommends** a decision in a short memo
+
+### Headline results
+
+| Measure | Result |
+|---------|--------|
+| Clean data set | 32,411 orders · 72,313 order lines · 5,600 customers |
+| 2025 delivered orders | 18,305 |
+| 2025 net revenue | Rs 59,928,441 (63% above 2024) |
+| 2025 on-time delivery | 69.1% |
+| Aggregator recommendation | Not yet (see Q10) |
+
+| Tool | Used for |
+|------|----------|
+| Excel and Power Query | Profiling, cleaning, pivots, charts and the operations dashboard |
+| SQL Server (T-SQL) | Database load, validation and the Q2 to Q7 and Q10 analysis |
+| Word and PDF | Q10 memo to the Head of Growth |
 
 ---
 
-## Where the Project Stands
+## Project Status
 
 | Stage | Status | What's done |
 |-------|:------:|-------------|
-| Data profiling | ✅ | 24 quality checks on the 3 raw files |
-| Excel cleaning | ✅ | customers, orders and order_items cleaned; all three row checkpoints matched |
-| Scorecard & Cleaning_Log | ✅ | 3 scorecard sheets and a 60-row cleaning log |
-| SQL Server load | ✅ | all 5 tables loaded into the **ZuuBites** database |
-| Validation script (Q01) | 🔄 | row counts and 2025 checkpoint queries written; leftover-records section to do |
-| SQL analysis (Q2 – Q7) | ⬜ | |
-| Excel analysis & dashboard (Q8 – Q9) | ⬜ | |
-| Memo (Q10) | ⬜ | |
+| Data profiling | Done | 24 quality checks on the 3 raw files |
+| Excel cleaning | Done | customers, orders and order_items cleaned; all three row checkpoints matched |
+| Scorecard & Cleaning_Log | Done | 3 scorecard sheets and a 60-row cleaning log |
+| SQL Server load | Done | all 5 tables loaded into the **ZuuBites** database |
+| Validation script (Q01) | In progress | row counts and 2025 checkpoint queries written and column names fixed; the leftover-records section is still empty |
+| SQL analysis (Q2 – Q7) | Done | one script per question in `SQL/`, one workbook per question in `Excel/` |
+| Excel analysis & dashboard (Q8 – Q9) | Done | Q8 Kottu Tuesday workbook with recommendation; Q9 dashboard with slicers |
+| Memo (Q10) | Done | 266-word memo (Word and PDF) plus `Q10_supporting.sql` |
+| Answers sheet | Done | one finding per question in `Documentation/Answers.xlsx` |
+| Combined submission workbook | To do | one `ZuuBites.xlsx` with the Scorecard, Cleaning_Log, Q2 – Q9 and Answers sheets |
 
 ---
 
-## How the Data Flows
+## Data Pipeline
 
 ```mermaid
 flowchart LR
@@ -54,17 +92,15 @@ flowchart LR
 
     classDef done fill:#dcfce7,stroke:#16a34a,color:#000
     classDef active fill:#fff4d6,stroke:#d68910,color:#000
-    classDef todo fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-dasharray: 4 3
-    class A,R,B,C done
+    class A,R,B,C,E,F,G done
     class D active
-    class E,F,G todo
 ```
 
-<sub>🟩 done · 🟨 in progress · ⬜ to do</sub>
+<sub>Green: complete · Amber: in progress (the Q01 validation script)</sub>
 
 ---
 
-## The Data Model
+## Data Model
 
 Five tables go into the `dbo` schema of the **ZuuBites** database.
 
@@ -124,9 +160,10 @@ erDiagram
     }
 ```
 
-> Aggregator orders (TukEats, DashLK) have **no Customer ID** and **no delivery fee**, because the platforms don't share customer details.
+> [!NOTE]
+> _Aggregator orders (TukEats, DashLK) have **no Customer ID** and **no delivery fee**, because the platforms don't share customer details._
 
-**What got loaded into SQL Server:**
+**What was loaded into SQL Server:**
 
 | Table | Rows | Loaded as |
 |-------|-----:|-----------|
@@ -144,9 +181,9 @@ The rows are kept, and no costs are invented. Both are logged in the Cleaning_Lo
 
 ---
 
-## How Messy was the Raw Data?
+## Data Quality Profile
 
-I profiled the three raw files with **24 checks across 21 columns and 5 quality dimensions**. These are the biggest problems, as **% of rows affected**:
+The three raw files were profiled with **24 checks across 21 columns and 5 quality dimensions**. These are the biggest problems, as **% of rows affected**:
 
 ```mermaid
 ---
@@ -198,7 +235,7 @@ Rows used for %: orders 32,737 · order_items 73,033 · customers 5,745 (raw, be
 
 ---
 
-## How I Cleaned It
+## Cleaning Method
 
 Every row that was removed, and why:
 
@@ -206,15 +243,15 @@ Every row that was removed, and why:
 flowchart LR
     subgraph I["order_items"]
         direction LR
-        i0["73,033 raw"] -->|"− 714 exact duplicates"| i1["72,319"] -->|"− 6 test-order lines"| i2["✅ 72,313"]
+        i0["73,033 raw"] -->|"− 714 exact duplicates"| i1["72,319"] -->|"− 6 test-order lines"| i2["72,313 clean"]
     end
     subgraph O["orders"]
         direction LR
-        o0["32,737 raw"] -->|"− 6 test orders"| o1["32,731"] -->|"− 320 exact duplicates"| o2["✅ 32,411"]
+        o0["32,737 raw"] -->|"− 6 test orders"| o1["32,731"] -->|"− 320 exact duplicates"| o2["32,411 clean"]
     end
     subgraph C["customers"]
         direction LR
-        c0["5,745 raw"] -->|"− 35 exact duplicates"| c1["5,710"] -->|"− 110 same person (same NIC)"| c2["✅ 5,600"]
+        c0["5,745 raw"] -->|"− 35 exact duplicates"| c1["5,710"] -->|"− 110 same person (same NIC)"| c2["5,600 clean"]
     end
 
     classDef raw fill:#fde2e2,stroke:#c0392b,color:#000
@@ -259,7 +296,7 @@ pie showData
 <td width="55%" valign="top">
 
 **Decisions worth knowing:**
-- **Duplicate people:** 110 pairs share a NIC, and their name, email and mobile also match. I kept the oldest record.
+- **Duplicate people:** 110 pairs share a NIC, and their name, email and mobile also match. The oldest record was kept.
 - **Mapping sheets** standardise the spellings: 27 kitchen spellings → 8 kitchens, 12 channel spellings → 4, 8 status spellings → 2, and 10 payment spellings → 4.
 - **Discount** written as 10 / 15 / 20 was rescaled to match the 0.1 / 0.15 / 0.2 used elsewhere.
 - **Negative quantities** (292 lines) were made positive, treated as typing mistakes.
@@ -274,19 +311,20 @@ pie showData
 
 | Table | Raw rows | Clean rows (checkpoint) | Removed | Cleaned | In SQL Server |
 |-------|---------:|------------------------:|--------:|:-------:|:-------------:|
-| customers | 5,745 | **5,600** unique people | 145 | ✅ | ✅ |
-| orders | 32,737 | **32,411** | 326 | ✅ | ✅ |
-| order_items | 73,033 | **72,313** | 720 | ✅ | ✅ |
+| customers | 5,745 | **5,600** unique people | 145 | Yes | Yes |
+| orders | 32,737 | **32,411** | 326 | Yes | Yes |
+| order_items | 73,033 | **72,313** | 720 | Yes | Yes |
 
-**2025 checkpoint:** 18,305 delivered orders ✅, worth **Rs 59,928,441** in net revenue 🔄 (see open issue 1 below).
+**2025 checkpoint:** 18,305 delivered orders (matched) and **Rs 59,928,441** net revenue (matched when a blank Qty is counted as 1, see open issue 1). Every Q2 to Q10 query applies that rule. The older Q01 validation script does not yet.
 
-> 💡 _**Key finding so far:**_ net revenue only matches the checkpoint when negative quantities are treated as data-entry sign errors and turned positive. Keeping them negative gives Rs 59,435,682, which is Rs 492,759 short.
+> [!IMPORTANT]
+> _Net revenue only matches the checkpoint when negative quantities are treated as data-entry sign errors and turned positive. Keeping them negative gives Rs 59,435,682, which is Rs 492,759 short._
 
 ### Open issues
 
 | # | Table | Issue | Next step |
 |:-:|-------|-------|-----------|
-| 1 | order_items | 441 lines have a **blank Qty**, stored as 0 | The brief says blank means 1. With that rule, 2025 net revenue is exactly **Rs 59,928,441**; with 0 it is Rs 59,670,876 |
+| 1 | order_items | 441 lines have a **blank Qty**, stored as 0 | The brief says blank means 1. With that rule, 2025 net revenue is exactly **Rs 59,928,441**; with 0 it is Rs 59,670,876. Q2 – Q10 already apply the rule in SQL; Q01 and the stored column still need the same fix |
 | 2 | orders | 330 orders (59 IDs) have no matching customer | IDs fall in numbering gaps, so probably removed duplicates. Build a removed-ID → kept-ID map |
 | 3 | orders | Payment method **COD** (2,294) is still separate from **Cash** | Apply the mapping (COD = Cash) |
 | 4 | orders | 10,254 orders are dated before the customer's signup date | Cause unknown; report it to management |
@@ -296,7 +334,7 @@ pie showData
 
 ---
 
-## The business at a glance
+## Business Context
 
 <table>
 <tr>
@@ -336,7 +374,7 @@ timeline
 
 ---
 
-## The Questions I'm Answering
+## Business Questions and Findings
 
 ```mermaid
 pie showData
@@ -349,35 +387,34 @@ pie showData
 
 | Q | Asked by | Question | Tool | Marks | Status |
 |:-:|----------|----------|:----:|:-----:|:------:|
-| 1 | Data lead | Make the data trustworthy: scorecard, cleaning log, load, validate | Excel / PQ + SQL | 20 | 🔄 |
-| 2 | Head of Operations | Which kitchen is really performing? | SQL | 6 | ✅ |
-| 3 | Operations manager | Are we keeping our delivery promise? | SQL | 6 | ✅ |
-| 4 | Head of Menu | What should stay on the menu? | SQL | 7 | ✅ |
-| 5 | CRM manager | Who should we win back? | SQL | 7 | ✅ |
-| 6 | CEO | Are we growing? | SQL | 7 | ✅ |
-| 7 | Head of Loyalty | Does a bad first order cost us the customer? | SQL | 7 | ✅ |
-| 8 | Marketing manager | Did Kottu Tuesday (buy one, get one free) pay off? | Excel | 12 | ✅ |
-| 9 | Operations director | A one-page operations dashboard | Excel | 13 | ✅ |
-| 10 | Head of Growth | Should we push customers to the aggregators? | Memo + SQL | 15 | ✅ |
-
-✅ done · 🔄 in progress · ⬜ to do
+| 1 | Data lead | Make the data trustworthy: scorecard, cleaning log, load, validate | Excel / PQ + SQL | 20 | In progress |
+| 2 | Head of Operations | Which kitchen is really performing? | SQL | 6 | Done |
+| 3 | Operations manager | Are we keeping our delivery promise? | SQL | 6 | Done |
+| 4 | Head of Menu | What should stay on the menu? | SQL | 7 | Done |
+| 5 | CRM manager | Who should we win back? | SQL | 7 | Done |
+| 6 | CEO | Are we growing? | SQL | 7 | Done |
+| 7 | Head of Loyalty | Does a bad first order cost us the customer? | SQL | 7 | Done |
+| 8 | Marketing manager | Did Kottu Tuesday (buy one, get one free) pay off? | Excel | 12 | Done |
+| 9 | Operations director | A one-page operations dashboard | Excel | 13 | Done |
+| 10 | Head of Growth | Should we push customers to the aggregators? | Memo + SQL | 15 | Done |
 
 ### What the analysis found
 
-| Q | Finding |
-|:-:|---------|
-| 2 | Ranked by revenue per trading day, Colombo 03 is highest and Kurunegala lowest. Galle opened on 15 Jun 2025 and already ranks 3rd. |
-| 3 | Visit Nugegoda first: on-time delivery fell from 74% in Q1 to 34% in Q4 (59.62% for the year). Kandy is next. |
-| 5 | 411 customers qualify for a win-back offer. 21 cannot be texted, so the SMS list has 390. |
-| 6 | 2025 revenue is 63% above 2024. December covers only 18 days, so its dip is no cause for worry. |
-| 7 | A repeat order within 60 days follows 70.58% of on-time first orders but only 52.08% of late ones. |
-| 8 | Tuesday orders per week went from 43.8 to 94.8 during Kottu Tuesday, with margin falling from 50.7% to 39.3%. Bring it back in 2026, with a cap on the free kottu. |
-| 9 | 18,305 delivered orders, Rs 59.9M net revenue, 69.1% on time. Nugegoda (60%) and Kandy (64%) are weakest. Friday and Saturday 19:00 to 22:00 are busiest. |
-| 10 | Not yet. Aggregator orders are larger (Rs 3,808 vs Rs 3,066) but AGG20 cuts gross profit per order and none of them carry a customer ID. |
+| Q | Finding | Deliverable |
+|:-:|---------|-------------|
+| 2 | Ranked by revenue per trading day, Colombo 03 is highest (Rs 31,541) and Kurunegala lowest (Rs 11,005). Galle opened on 15 Jun 2025 and ranks 3rd per day but 7th in total revenue, so a total-revenue ranking would mislead. | `SQL/Q2.sql` · `Excel/Q2.xlsx` |
+| 3 | Visit Nugegoda first: on-time delivery fell from 74% in Q1 to 34% in Q4 (59.62% for the year). Kandy is next. | `SQL/Q3.sql` · `Excel/Q3.xlsx` |
+| 4 | Chicken Kottu (Rs 2.15M gross profit) and Chicken Fried Rice lead their categories. Chicken Biriyani has the highest revenue (Rs 6.68M) but only a 26.7% margin. Vegetable Roti Wrap, Kithul Pani Curd and King Coconut had no sales in 2025. | `SQL/Q4.sql` · `Excel/Q4.xlsx` |
+| 5 | 411 customers qualify for a win-back offer. 21 cannot be texted (16 invalid 7-digit mobiles, 5 missing from the customers table), so the SMS list has 390. | `SQL/Q5.sql` · `Excel/Q5.xlsx` |
+| 6 | Net revenue rose 63%, from Rs 36.8M in 2024 to Rs 59.9M in 2025. December covers only 18 days, so its dip is no cause for worry. | `SQL/Q6.sql` · `Excel/Q6.xlsx` |
+| 7 | A repeat order within 60 days follows 70.58% of on-time first orders but only 52.08% of late ones. This shows a relationship, not proof that late delivery caused the loss. | `SQL/Q7.sql` · `Excel/Q7.xlsx` |
+| 8 | Tuesday orders per week went from 43.8 to 94.8 during Kottu Tuesday, and weekly gross profit rose 40% (Rs 73,298 to Rs 102,932) even though margin fell from 50.7% to 39.3%. Bring it back in 2026 as a fixed-period trial, with a cap on the free kottu. | `SQL/Q8-Data Extract.sql` · `Excel/Q8.xlsx` |
+| 9 | 18,305 delivered orders, Rs 59.9M net revenue, 69.1% on time. Nugegoda (60%) and Kandy (64%) are weakest. Friday and Saturday 19:00 to 22:00 are busiest. | `SQL/Q9-Data Extract.sql` · `Excel/Q9.xlsx` |
+| 10 | Not yet. Aggregator orders are larger (Rs 3,808 vs Rs 3,066) and earn more gross profit (Rs 1,888 vs Rs 1,542), but AGG20 cuts profit per order and none of them carry a customer ID. | `SQL/Q10_supporting.sql` · `Documentation/Q10_memo.pdf` |
 
 ---
 
-## Business Rules used Everywhere
+## Business Rules
 
 | Term | Rule |
 |------|------|
@@ -392,49 +429,12 @@ pie showData
 
 ---
 
-## Roadmap
-
-```mermaid
-gantt
-    title Road to submission
-    dateFormat YYYY-MM-DD
-    axisFormat %d %b
-    todayMarker stroke-width:3px,stroke:#e11d48
-
-    section Q1 · Data
-    Setup & profiling            :done,    s1, 2026-11-18, 3d
-    Customers cleaning           :done,    s2, 2026-11-21, 4d
-    Orders & order_items cleaning:done,    s3, 2026-11-24, 7d
-    Scorecard & Cleaning_Log     :done,    s4, 2026-11-30, 2d
-    SQL load                     :done,    s5, 2026-11-30, 2d
-    Validation script (Q01)      :active,  s6, 2026-12-02, 1d
-
-    section Analysis
-    Q2 – Q7 SQL                  :done,    a1, 2026-11-29, 3d
-    Q8 – Q9 Excel & dashboard    :done,    a2, 2026-12-02, 2d
-    Q10 memo & Answers           :done,    a3, 2026-12-04, 1d
-
-    section Submit
-    QA, zip & submit             :crit,    q1, 2026-12-06, 1d
-```
-
----
-
 ## Repository Structure
 
 ```text
 zuubites-excel-sql-capstone/
 ├── Data/
 │   ├── Raw/
-│   │   ├── Original Dataset/       ← raw CSVs, never edited
-│   │   └── Original Excels/        ← .xlsx working copies of the raw files
-│   └── Cleaned/
-│       ├── Cleaning Dataset/       ← cleaning workbooks (customers, orders, order_items)
-│       ├── Data_Cleaned/           ← final tables with raw and clean columns
-│       └── Data_Cleaned_Sql/       ← clean columns only, ready to load (CSV + Excel)
-├── SQL/                            ← load and validate script, Q2–Q7, Q8 and Q9 extracts, Q10 supporting
-├── Excel/                          ← one workbook per question (Q2–Q9, with the Q9 dashboard)
-├── Documentation/                  ← brief, scorecard and cleaning log, Q10 memo, notes
 │   │   ├── Original Dataset/       ← the 5 raw CSVs, never edited
 │   │   └── Original Excels/        ← .xlsx working copies of the raw files
 │   └── Cleaned/
@@ -444,15 +444,28 @@ zuubites-excel-sql-capstone/
 │           ├── CSV/
 │           └── Excel/
 ├── SQL/
-│   └── Q01_load_and_validate.sql   ← database, row counts, 2025 checkpoints
+│   ├── Q01_load_and_validate.sql   ← database, row counts, 2025 checkpoints
+│   ├── Q2.sql … Q7.sql             ← one script per SQL question
+│   ├── Q8-Data Extract.sql         ← order-level extract for the Kottu Tuesday workbook
+│   ├── Q9-Data Extract.sql         ← order-level extract for the dashboard
+│   ├── Q10_supporting.sql          ← aggregator vs App queries behind the memo
+│   └── SQLQuery1.sql               ← draft Q01 checks (to merge into Q01)
+├── Excel/
+│   ├── Q2.xlsx … Q7.xlsx           ← result and findings for each SQL question
+│   ├── Q8.xlsx                     ← Kottu Tuesday pivots, charts and recommendation
+│   └── Q9.xlsx                     ← operations dashboard with slicers
 ├── Documentation/
 │   ├── Scorecards & Cleaning Log.xlsx
-│   ├── ZuuBites.docx               ← working notes
+│   ├── Answers.xlsx                ← one finding per question
+│   ├── Q10_memo.docx / .pdf        ← memo to the Head of Growth
+│   ├── ZuuBites-notes.docx         ← working notes
 │   └── ZuuBites Take-Home Assessment.pdf
 └── README.md
 ```
 
-## Branches
+---
+
+## Branching Strategy
 
 ```mermaid
 gitGraph
@@ -478,6 +491,21 @@ gitGraph
     merge develop id: "submit"
 ```
 
-`feature/*` and `docs/report` → `develop` → `main` (final, submission-ready).
+`feature/*` and `docs/report` → `develop` → `main` (final, submission-ready). Commits use a type prefix (`data`, `clean`, `sql`, `excel`, `docs`, `fix`, `chore`) followed by a short subject.
+
+---
+
+## Reproducing the Analysis
+
+1. **Load:** import the files in `Data/Cleaned/Data_Cleaned_Sql/CSV/` into a database named `ZuuBites` (schema `dbo`). `orders_clean.csv` uses old-Mac (CR-only) line endings, so set the row terminator accordingly or re-save it first.
+2. **Validate:** run `SQL/Q01_load_and_validate.sql`. Expect 32,411 orders, 72,313 order lines and 5,600 customers. Q01 does not yet count a blank Qty as 1, so its 2025 net sales show Rs 59,670,876 rather than Rs 59,928,441 (open issue 1).
+3. **Analyse:** run `SQL/Q2.sql` to `SQL/Q7.sql`, then `Q8-Data Extract.sql`, `Q9-Data Extract.sql` and `Q10_supporting.sql`. `Q10_supporting.sql` creates the table `q10_sup_v3`, so drop it before a second run.
+4. **Report:** the results are in the matching workbook in `Excel/`, and the Q10 memo is in `Documentation/`.
+
+---
+
+## Data Handling
+
+The source files contain customer identifiers (NIC, mobile number and email address). Treat everything under `Data/` as confidential and avoid sharing it outside the project.
 
 ---
